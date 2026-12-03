@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class PauseMenu : MonoBehaviour
 {
-    public GameObject PauseUI;
-    void Start()
+    public GameObject pauseUI;
+
+        void Update()
     {
-        PauseUI.setActive(false); 
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            pauseUI.SetActive(true);
+            Time.timeScale = 0;
+        }
     }
 
-    void Update()
+    public void Resume()
     {
-        
+        pauseUI.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    public void MainMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 }
