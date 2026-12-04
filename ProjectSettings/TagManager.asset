@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Damage
   - FlowerText
+  - HealthBar
   layers:
   - Default
   - TransparentFX

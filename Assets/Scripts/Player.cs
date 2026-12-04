@@ -5,7 +5,8 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
     public int coins;
-    public int health = 100;
+    public static int health = 100;
+    public int playerIndex = 1;
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
     public Transform groundCheck;
@@ -24,6 +25,7 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         Time.timeScale = 1;
+        health = 100;
     }
 
     void Update()
@@ -40,6 +42,10 @@ public class Player : MonoBehaviour
         }
         SetAnimation(moveInput);
         healthImage.fillAmount = health / 100f;
+        if(transform.position.y < -20)
+        {
+            Die();
+        }
     }
 
     private void FixedUpdate()
@@ -51,24 +57,50 @@ public class Player : MonoBehaviour
     {
         if (isGrounded)
         {
+            
             if(moveInput == 0)
             {
-                animator.Play("Frog_Idle");
+                if(playerIndex == 1)
+                {
+                    animator.Play("Frog_Idle");
+                } else
+                {
+                    animator.Play("Duck_Idle");
+                }
             }
             else
             {
-                animator.Play("Frog_Run");
+                if(playerIndex == 1){
+                    animator.Play("Frog_Run");
+                }
+                else
+                {
+                    animator.Play("Duck_Run");
+                }
             }
         }
         else
         {
             if(rb.linearVelocityY > 0)
             {
-                animator.Play("Frog_Jump");
+                if(playerIndex == 1)
+                {
+                    animator.Play("Frog_Jump");
+                }
+                else
+                {
+                    animator.Play("Duck_Jump");
+                }
             }
             else
             {
-                animator.Play("Frog_Idle");
+                if(playerIndex == 1)
+                {
+                    animator.Play("Frog_Idle");
+                } else
+                {
+                    animator.Play("Duck_Idle");
+                }
             }
         }
     }
