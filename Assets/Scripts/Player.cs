@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,7 @@ public class Player : MonoBehaviour
     public Image healthImage;
     private Rigidbody2D rb;
     private bool isGrounded;
+    private float moveInput;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     
@@ -30,9 +32,19 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        float moveInput = Input.GetAxis("Horizontal");
+        
+        if(playerIndex == 1)
+        {
+            moveInput = Input.GetAxis("HorizontalFrog");
+        }else if(playerIndex == 2)
+        {
+            moveInput = Input.GetAxis("HorizontalDuck");
+        }
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && playerIndex == 1)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        } else if (Input.GetKeyDown(KeyCode.UpArrow) && isGrounded && playerIndex == 2)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
