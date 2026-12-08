@@ -121,7 +121,7 @@ public class Player : MonoBehaviour
     {
         if(collision.gameObject.tag == "Damage")
         {
-            /*Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+            Enemy enemy = collision.gameObject.GetComponent<Enemy>();
             if (enemy != null)
             {
                 if(enemy.transform.position.y + 0.3f < transform.position.y)
@@ -129,7 +129,7 @@ public class Player : MonoBehaviour
                     Destroy(enemy.gameObject);
                     return;
                 }
-            }*/
+            }
             health -= 25;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed());

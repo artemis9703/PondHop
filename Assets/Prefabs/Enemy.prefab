@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: 3542179404614430810}
   - component: {fileID: 2964160606206735882}
   - component: {fileID: 2681936185924304797}
-  - component: {fileID: 6329575019170782951}
+  - component: {fileID: 7381628507011630471}
   m_Layer: 0
   m_Name: ActualEnemy
   m_TagString: Damage
@@ -282,7 +282,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6329575019170782951
+--- !u!114 &7381628507011630471
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
