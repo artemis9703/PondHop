@@ -2,10 +2,11 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class Player : MonoBehaviour
 {
-    public int coins;
+    public static int coins;
     public static int health = 100;
     public int playerIndex = 1;
     public float moveSpeed = 5f;
@@ -19,6 +20,7 @@ public class Player : MonoBehaviour
     private float moveInput;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private Coin flower;
     
 
     void Start()
@@ -28,6 +30,8 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         Time.timeScale = 1;
         health = 100;
+        coins = 0;
+        flower = FindAnyObjectByType<Coin>();
     }
 
     void Update()
@@ -150,5 +154,21 @@ public class Player : MonoBehaviour
     private void Die()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+        private void OnEnable()
+    {
+        Coin.OnSignalSent += HandleSignal;
+    }
+
+    private void OnDisable()
+    {
+        Coin.OnSignalSent -= HandleSignal;
+    }
+
+    private void HandleSignal(GameObject sender)
+    {
+        coins += flower.value;
+        flower.flowerText.text = coins.ToString();
     }
 }

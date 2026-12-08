@@ -1,9 +1,10 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class Coin : MonoBehaviour
 {
-    private TextMeshProUGUI flowerText;
+    public TextMeshProUGUI flowerText;
     public int value;
     private void Start()
     {
@@ -13,10 +14,15 @@ public class Coin : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            Player player = collision.gameObject.GetComponent<Player>();
-            player.coins += value;
-            flowerText.text = player.coins.ToString();
+            TriggerSignal();
             Destroy(gameObject);
         }
+    }
+
+    public static event Action<GameObject> OnSignalSent;
+
+    public void TriggerSignal()
+    {
+        OnSignalSent?.Invoke(gameObject);
     }
 }
