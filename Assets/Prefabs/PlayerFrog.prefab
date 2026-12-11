@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_Sprite: {fileID: 58942744330368119, guid: d3b584aebde27e143adac9cad22aa257, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -177,7 +177,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47ee8b2f681b2f94ab61b05dc09cf3fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coins: 0
   playerIndex: 1
   moveSpeed: 5
   jumpForce: 10
