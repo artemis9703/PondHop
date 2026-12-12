@@ -11,7 +11,8 @@ It is hosted on itch.io and supports in-browser play, so no downloading is requi
 https://artemis9703.itch.io/pond-hop
 
 ## Photos
-Screenshots coming soon!
+Title page: <img width="709" height="398" alt="Screenshot 2026-12-08 170844" src="https://github.com/user-attachments/assets/57a2f23d-e3f5-4fe7-a228-f8027453d2d3" />
+
 
 ## AI Disclosure
 The only AI used in this project was to help me pick color palettes because my color theory is nonexsistant.
