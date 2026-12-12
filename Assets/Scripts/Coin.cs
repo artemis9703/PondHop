@@ -1,11 +1,11 @@
 using UnityEngine;
 using TMPro;
-using System;
 
 public class Coin : MonoBehaviour
 {
     public TextMeshProUGUI flowerText;
     public int value;
+    private static int allFlowers = 0;
     private void Start()
     {
         flowerText = GameObject.FindWithTag("FlowerText").GetComponent<TextMeshProUGUI>();
@@ -14,15 +14,17 @@ public class Coin : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            TriggerSignal();
+            //TriggerSignal();
+            allFlowers += value;
+            flowerText.text = allFlowers.ToString();
             Destroy(gameObject);
         }
     }
 
-    public static event Action<GameObject> OnSignalSent;
+    /*public static event Action<GameObject> OnSignalSent;
 
     public void TriggerSignal()
     {
         OnSignalSent?.Invoke(gameObject);
-    }
+    }*/
 }
