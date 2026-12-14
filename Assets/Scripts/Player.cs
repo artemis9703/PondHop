@@ -3,10 +3,10 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using Mono.Cecil;
 
 public class Player : MonoBehaviour
 {
-    //public static int coins;
     public static int health = 100;
     public int playerIndex = 1;
     public float moveSpeed = 5f;
@@ -20,9 +20,10 @@ public class Player : MonoBehaviour
     private float moveInput;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
-    //private Coin flower;
+    public int enemyLives = 1;
+    public SpriteRenderer enemySprite;
+    public GameObject enemy;
     
-
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -30,8 +31,7 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         Time.timeScale = 1;
         health = 100;
-        //coins = 0;
-        //flower = FindAnyObjectByType<Coin>();
+        enemySprite = enemy.transform.Find("ActualEnemy").GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -130,8 +130,16 @@ public class Player : MonoBehaviour
             {
                 if(enemy.transform.position.y + 0.3f < transform.position.y)
                 {
-                    Destroy(enemy.gameObject);
-                    return;
+                    if(enemyLives == 1)
+                    {
+                        enemyLives = 0;
+                        StartCoroutine(BlinkRed());
+                        return;
+                    } else if(enemyLives == 0)
+                    {
+                        Destroy(enemy.gameObject);
+                        return;
+                    }
                 }
             }
             health -= 25;
@@ -146,29 +154,20 @@ public class Player : MonoBehaviour
 
     private IEnumerator BlinkRed()
     {
-        spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        spriteRenderer.color = Color.white;
+        if(enemy.transform.position.y + 0.3f < transform.position.y)
+        {
+            enemySprite.color = Color.red;
+            yield return new WaitForSeconds(0.1f);
+            enemySprite.color = Color.white;
+        } else{
+            spriteRenderer.color = Color.red;
+            yield return new WaitForSeconds(0.1f);
+            spriteRenderer.color = Color.white;
+        }
     }
 
     private void Die()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
-
-    /*private void OnEnable()
-    {
-        Coin.OnSignalSent += HandleSignal;
-    }
-
-    private void OnDisable()
-    {
-        Coin.OnSignalSent -= HandleSignal;
-    }
-
-    private void HandleSignal(GameObject sender)
-    {
-        coins += flower.value;
-        flower.flowerText.text = coins.ToString();
-    }*/
 }

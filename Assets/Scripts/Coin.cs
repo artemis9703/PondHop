@@ -9,6 +9,7 @@ public class Coin : MonoBehaviour
     private void Start()
     {
         flowerText = GameObject.FindWithTag("FlowerText").GetComponent<TextMeshProUGUI>();
+        allFlowers = 0;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
