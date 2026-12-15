@@ -21,8 +21,6 @@ public class Player : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     public int enemyLives = 1;
-    public SpriteRenderer enemySprite;
-    public GameObject enemy;
     
     void Start()
     {
@@ -31,7 +29,6 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         Time.timeScale = 1;
         health = 100;
-        enemySprite = enemy.transform.Find("ActualEnemy").GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -133,7 +130,6 @@ public class Player : MonoBehaviour
                     if(enemyLives == 1)
                     {
                         enemyLives = 0;
-                        StartCoroutine(BlinkRed());
                         return;
                     } else if(enemyLives == 0)
                     {
@@ -154,16 +150,9 @@ public class Player : MonoBehaviour
 
     private IEnumerator BlinkRed()
     {
-        if(enemy.transform.position.y + 0.3f < transform.position.y)
-        {
-            enemySprite.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
-            enemySprite.color = Color.white;
-        } else{
-            spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
-            spriteRenderer.color = Color.white;
-        }
+        spriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        spriteRenderer.color = Color.white;
     }
 
     private void Die()
