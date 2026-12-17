@@ -7,6 +7,10 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadScene("LevelSelect");
     }
+    public void Instructions()
+    {
+        SceneManager.LoadScene("Instructions");
+    }
     public void QuitGame()
     {
         Application.Quit();
