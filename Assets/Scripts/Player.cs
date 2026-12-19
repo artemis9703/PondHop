@@ -146,6 +146,15 @@ public class Player : MonoBehaviour
                 Die();
             }
         }
+        if(collision.gameObject.tag == "Ball")
+        {
+            health -= 75;
+            StartCoroutine(BlinkRed());
+            if(health <= 0)
+            {
+                Die();
+            }
+        }
     }
 
     private IEnumerator BlinkRed()

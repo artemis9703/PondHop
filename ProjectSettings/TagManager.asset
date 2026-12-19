@@ -8,6 +8,7 @@ TagManager:
   - FlowerText
   - HealthBar
   - Destroy
+  - Ball
   layers:
   - Default
   - TransparentFX
