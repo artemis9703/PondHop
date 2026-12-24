@@ -9,6 +9,7 @@ TagManager:
   - HealthBar
   - Destroy
   - Ball
+  - Water
   layers:
   - Default
   - TransparentFX
